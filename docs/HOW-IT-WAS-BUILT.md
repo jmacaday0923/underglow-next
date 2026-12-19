@@ -138,28 +138,25 @@ Every change is recorded in the history, so any version can be brought back.
 
 I measured the site with Lighthouse, Google's free audit tool, which is also built into Chrome.
 
-**On the live site, with Google PageSpeed Insights, 19 December 2026 (desktop):**
+**On the live site, with Google PageSpeed Insights, 19 December 2026:**
 
 | | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
+| Phone | 100 | 100 | 100 | 60 |
 | Desktop | 99 | 100 | 100 | 60 |
 
-The first text and the largest text both appeared in 0.2 seconds, the page was never blocked from responding (0 ms), and nothing jumps around as it loads (layout shift 0).
+| | First text | Largest text | Blocked time | Layout shift |
+| --- | --- | --- | --- | --- |
+| Phone (slow 4G, slower processor) | 0.9 s | 1.4 s | 0 ms | 0.016 |
+| Desktop | 0.2 s | 0.2 s | 0 ms | 0 |
 
-**On a local copy served with compression like Hostinger's, same day:**
-
-| | Performance | Accessibility | Best practices |
-| --- | --- | --- | --- |
-| Phone | 99 | 100 | 100 |
-| Desktop | 100 | 100 | 100 |
-
-On the phone test, the main text appeared in 0.8 seconds and the largest text was in place by 2.0 seconds. The whole page is about 256 KB. The live phone score from PageSpeed Insights will replace this table.
+In plain words: on a mid-range phone over a slow connection, the headline is fully on screen in under a second and a half, the page never freezes, and almost nothing moves while it loads. Google counts anything under 2.5 seconds for the largest text, and under 0.1 for layout shift, as good.
 
 The SEO score is 60 on purpose. It is marked down for one reason only: the page asks not to be listed in search results, which is the point for a demo.
 
 Scores move a little from run to run. You can run the same test yourself at https://pagespeed.web.dev with the address https://underglow.johnmacaday.com.
 
-**One fix along the way.** My first phone score was 59. The illustration was written into the page itself, which made the page about 500 KB. I moved each layer into its own image file, which brought the page down to 65 KB. Then I measured again with compression on, the way the live server sends it.
+**One fix along the way.** My first phone score was 59. The illustration was written into the page itself, which made the page about 500 KB. I moved each layer into its own image file, which brought the page down to 65 KB. The live phone score is now 100.
 
 **Other accessibility work:**
 
