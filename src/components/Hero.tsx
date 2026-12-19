@@ -37,20 +37,7 @@ export function Hero() {
         className="relative mt-6 h-[max(460px,calc(100vw*660/1440))] lg:mt-2"
         style={{ "--probe-start": "1.5s" } as CSSProperties}
       >
-        <SkinIllustration
-          id="hero-skin"
-          width={1440}
-          height={height}
-          bands={{
-            surface: 72,
-            epidermis: 92,
-            dermis: 168,
-            fat: 408,
-            muscle: 560,
-          }}
-          rise
-          className="absolute inset-0 size-full"
-        />
+        <SkinIllustration name="hero" rise />
         <div className="absolute inset-y-0 left-[40px] md:left-[70%]">
           <span
             aria-hidden

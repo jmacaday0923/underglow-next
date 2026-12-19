@@ -25,20 +25,7 @@ export function Finder({ treatments }: { treatments: Treatment[] }) {
           question={finder.question}
           note={finder.note}
           illustration={
-            <SkinIllustration
-              id="finder-skin"
-              width={520}
-              height={680}
-              seed={21}
-              bands={{
-                surface: 66,
-                epidermis: 82,
-                dermis: 150,
-                fat: 400,
-                muscle: 590,
-              }}
-              className="absolute inset-0 size-full"
-            />
+            <SkinIllustration name="finder" lazy />
           }
         />
       </div>

@@ -4,7 +4,9 @@
   "private": true,
   "description": "Underglow, a website concept for a fictional skin clinic, built with Next.js.",
   "scripts": {
+    "predev": "node --experimental-strip-types scripts/build-skin.ts",
     "dev": "next dev",
+    "prebuild": "node --experimental-strip-types scripts/build-skin.ts",
     "build": "next build",
     "postbuild": "node scripts/fix-export-paths.mjs",
     "preview": "npx serve@14 out",
