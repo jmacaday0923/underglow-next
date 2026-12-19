@@ -138,18 +138,26 @@ Every change is recorded in the history, so any version can be brought back.
 
 I measured the site with Lighthouse, Google's free audit tool, which is also built into Chrome.
 
-**Measured on 19 December 2026, on a local copy served with compression like Hostinger's:**
+**On the live site, with Google PageSpeed Insights, 19 December 2026 (desktop):**
+
+| | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Desktop | 99 | 100 | 100 | 60 |
+
+The first text and the largest text both appeared in 0.2 seconds, the page was never blocked from responding (0 ms), and nothing jumps around as it loads (layout shift 0).
+
+**On a local copy served with compression like Hostinger's, same day:**
 
 | | Performance | Accessibility | Best practices |
 | --- | --- | --- | --- |
 | Phone | 99 | 100 | 100 |
 | Desktop | 100 | 100 | 100 |
 
-On the phone test, the main text appeared in 0.8 seconds and the largest text was in place by 2.0 seconds. Nothing on the page jumps around as it loads (layout shift 0). The whole page is about 256 KB.
+On the phone test, the main text appeared in 0.8 seconds and the largest text was in place by 2.0 seconds. The whole page is about 256 KB. The live phone score from PageSpeed Insights will replace this table.
 
-The SEO score is 60 on purpose. Lighthouse marks it down because the page asks not to be listed in search results, which is the point for a demo.
+The SEO score is 60 on purpose. It is marked down for one reason only: the page asks not to be listed in search results, which is the point for a demo.
 
-These numbers are from my machine, not the live site. I'll re-measure on the live address and update this table. You can run the same test yourself: open the site in Chrome, open DevTools, Lighthouse, Analyze page load.
+Scores move a little from run to run. You can run the same test yourself at https://pagespeed.web.dev with the address https://underglow.johnmacaday.com.
 
 **One fix along the way.** My first phone score was 59. The illustration was written into the page itself, which made the page about 500 KB. I moved each layer into its own image file, which brought the page down to 65 KB. Then I measured again with compression on, the way the live server sends it.
 
