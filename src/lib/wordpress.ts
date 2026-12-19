@@ -109,7 +109,7 @@ export async function fetchTreatments(baseUrl: string): Promise<Treatment[]> {
 
   for (let page = 1, pages = 1; page <= pages; page++) {
     endpoint.searchParams.set("page", String(page));
-    const response = await fetch(endpoint, { cache: "no-store" });
+    const response = await fetch(endpoint);
     if (!response.ok) {
       throw new ContentError(
         `WordPress answered ${response.status} for ${endpoint.href}`,

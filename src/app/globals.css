@@ -148,7 +148,9 @@
 
   .hero-mark {
     animation: arrive 0.35s var(--ease-arrive) both;
-    animation-delay: calc(var(--probe-start) + var(--descend, 1.6s) * var(--at));
+    animation-delay: calc(
+      var(--probe-start) + var(--descend, 1.6s) * var(--at)
+    );
   }
 
   .hero-tag {
@@ -170,7 +172,8 @@
   transition: opacity 0.7s var(--ease-depth);
 }
 
-.finder-skin[data-active="epidermis"] .skin-layer:not([data-layer="epidermis"], [data-layer="surface"]),
+.finder-skin[data-active="epidermis"]
+  .skin-layer:not([data-layer="epidermis"], [data-layer="surface"]),
 .finder-skin[data-active="dermis"] .skin-layer:not([data-layer="dermis"]),
 .finder-skin[data-active="fat"] .skin-layer:not([data-layer="fat"]),
 .finder-skin[data-active="muscle"] .skin-layer:not([data-layer="muscle"]) {
