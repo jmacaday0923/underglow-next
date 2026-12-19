@@ -26,9 +26,17 @@ export function Prices({ treatments }: { treatments: Treatment[] }) {
     .filter((group) => group.items.length > 0);
 
   return (
-    <section id="prices" aria-labelledby="prices-title" className="section-space pt-0 lg:pt-0">
+    <section
+      id="prices"
+      aria-labelledby="prices-title"
+      className="section-space pt-0 lg:pt-0"
+    >
       <div className="container-page">
-        <SectionHeading id="prices-title" title={prices.title} intro={prices.intro} />
+        <SectionHeading
+          id="prices-title"
+          title={prices.title}
+          intro={prices.intro}
+        />
         <ul className="overflow-hidden rounded-card border border-hairline bg-white">
           {groups.map(({ layer, items }) => (
             <li

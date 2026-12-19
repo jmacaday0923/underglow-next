@@ -47,7 +47,7 @@ export function FinderPicker({
   ];
 
   return (
-    <div className="grid overflow-hidden rounded-card border border-hairline bg-white lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,0.75fr)]">
+    <div className="grid overflow-hidden rounded-card border border-hairline bg-white lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1fr)_minmax(0,0.72fr)]">
       <fieldset className="order-2 flex flex-col p-6 lg:order-1 lg:p-9">
         <legend className="sr-only">{question}</legend>
         <p aria-hidden className="max-w-[300px] font-serif text-card">
@@ -59,7 +59,7 @@ export function FinderPicker({
             return (
               <label
                 key={treatment.slug}
-                className="group flex cursor-pointer items-center gap-4 border-t border-hairline py-5 has-focus-visible:outline-3 has-focus-visible:outline-epidermis"
+                className="group flex cursor-pointer items-center gap-3.5 border-t border-hairline py-5 has-focus-visible:outline-3 has-focus-visible:outline-epidermis"
               >
                 <input
                   type="radio"

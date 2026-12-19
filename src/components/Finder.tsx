@@ -9,9 +9,17 @@ export function Finder({ treatments }: { treatments: Treatment[] }) {
   const options = finderTreatments(treatments);
 
   return (
-    <section id="finder" aria-labelledby="finder-title" className="section-space">
+    <section
+      id="finder"
+      aria-labelledby="finder-title"
+      className="section-space"
+    >
       <div className="container-page">
-        <SectionHeading id="finder-title" title={finder.title} intro={finder.intro} />
+        <SectionHeading
+          id="finder-title"
+          title={finder.title}
+          intro={finder.intro}
+        />
         <FinderPicker
           treatments={options}
           question={finder.question}
@@ -22,7 +30,13 @@ export function Finder({ treatments }: { treatments: Treatment[] }) {
               width={520}
               height={680}
               seed={21}
-              bands={{ surface: 66, epidermis: 82, dermis: 150, fat: 400, muscle: 590 }}
+              bands={{
+                surface: 66,
+                epidermis: 82,
+                dermis: 150,
+                fat: 400,
+                muscle: 590,
+              }}
               className="absolute inset-0 size-full"
             />
           }

@@ -13,7 +13,7 @@ export function Hero() {
       <div className="container-page pt-10 lg:pt-16">
         <h1
           id="hero-title"
-          className="max-w-[1140px] text-hero tracking-[-0.03em]"
+          className="max-w-[1140px] text-hero tracking-[-0.03em] [text-wrap:pretty]"
         >
           {hero.title.map((line, index) => (
             <span key={line} className="lg:block">
@@ -41,7 +41,13 @@ export function Hero() {
           id="hero-skin"
           width={1440}
           height={height}
-          bands={{ surface: 72, epidermis: 92, dermis: 168, fat: 408, muscle: 560 }}
+          bands={{
+            surface: 72,
+            epidermis: 92,
+            dermis: 168,
+            fat: 408,
+            muscle: 560,
+          }}
           rise
           className="absolute inset-0 size-full"
         />

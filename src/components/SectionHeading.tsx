@@ -6,7 +6,12 @@ type SectionHeadingProps = {
   stacked?: boolean;
 };
 
-export function SectionHeading({ id, title, intro, stacked }: SectionHeadingProps) {
+export function SectionHeading({
+  id,
+  title,
+  intro,
+  stacked,
+}: SectionHeadingProps) {
   return (
     <div
       className={
@@ -18,7 +23,9 @@ export function SectionHeading({ id, title, intro, stacked }: SectionHeadingProp
       <h2 id={id} className="max-w-[680px] text-section">
         {title}
       </h2>
-      <p className={`max-w-[400px] text-soft ${stacked ? "mt-5 max-w-[700px]" : ""}`}>
+      <p
+        className={`max-w-[400px] text-soft ${stacked ? "mt-5 max-w-[700px]" : ""}`}
+      >
         {intro}
       </p>
     </div>

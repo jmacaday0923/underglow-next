@@ -8,7 +8,9 @@ let cached: Promise<Treatment[]> | undefined;
 // so a broken connection never ships an empty price list.
 export function getTreatments() {
   const source = process.env.WP_API_URL?.trim();
-  cached ??= source ? fetchTreatments(source) : Promise.resolve(localTreatments);
+  cached ??= source
+    ? fetchTreatments(source)
+    : Promise.resolve(localTreatments);
   return cached;
 }
 

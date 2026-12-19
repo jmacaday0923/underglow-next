@@ -68,8 +68,14 @@ function smooth(points: Point[]) {
     const p1 = points[i];
     const p2 = points[i + 1];
     const p3 = points[i + 2] ?? p2;
-    const c1: Point = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2: Point = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    const c1: Point = [
+      p1[0] + (p2[0] - p0[0]) / 6,
+      p1[1] + (p2[1] - p0[1]) / 6,
+    ];
+    const c2: Point = [
+      p2[0] - (p3[0] - p1[0]) / 6,
+      p2[1] - (p3[1] - p1[1]) / 6,
+    ];
     d += `${i === 0 ? `M${round(p1[0])} ${round(p1[1])}` : ""}C${round(c1[0])} ${round(c1[1])} ${round(c2[0])} ${round(c2[1])} ${round(p2[0])} ${round(p2[1])}`;
   }
   return d;
@@ -106,7 +112,8 @@ export function SkinIllustration({
     const a = rand() * Math.PI * 2;
     const b = rand() * Math.PI * 2;
     return (x: number) =>
-      Math.sin(x / length + a) * amp + Math.sin(x / (length * 0.37) + b) * amp * 0.4;
+      Math.sin(x / length + a) * amp +
+      Math.sin(x / (length * 0.37) + b) * amp * 0.4;
   };
 
   const surfaceWave = wobble(3, 60);
@@ -120,7 +127,10 @@ export function SkinIllustration({
     surface: boundary(width, 30, (x) => bands.surface + surfaceWave(x)),
     epidermis: boundary(width, 30, (x) => bands.epidermis + epidermisWave(x)),
     dermis: boundary(width, 6, (x) => {
-      const ridge = Math.max(0, Math.sin(((x + ridgePhase) / 118) * Math.PI * 2));
+      const ridge = Math.max(
+        0,
+        Math.sin(((x + ridgePhase) / 118) * Math.PI * 2),
+      );
       return bands.dermis + dermisWave(x) - Math.pow(ridge, 2.2) * 26;
     }),
     fat: boundary(width, 40, (x) => bands.fat + fatWave(x)),
@@ -138,7 +148,10 @@ export function SkinIllustration({
 
   const yAt = (line: Point[], x: number) => {
     const step = line[1][0] - line[0][0];
-    const index = Math.min(line.length - 1, Math.max(0, Math.round((x - line[0][0]) / step)));
+    const index = Math.min(
+      line.length - 1,
+      Math.max(0, Math.round((x - line[0][0]) / step)),
+    );
     return line[index][1];
   };
 
@@ -162,7 +175,10 @@ export function SkinIllustration({
   for (let i = 0; i < (width * dermisDepth) / 1700; i++) {
     const x = rand() * width - 40;
     const y = bands.dermis + 8 + rand() * (dermisDepth + 10);
-    collagen.push({ d: squiggle(rand, x, y, 50 + rand() * 90), light: rand() > 0.3 });
+    collagen.push({
+      d: squiggle(rand, x, y, 50 + rand() * 90),
+      light: rand() > 0.3,
+    });
   }
 
   const follicles: string[] = [];
@@ -177,14 +193,28 @@ export function SkinIllustration({
     );
   }
   const vesselY = bands.dermis + follicleDepth * 0.95;
-  const vessel = smooth(boundary(width, 60, (x) => vesselY + Math.sin(x / 90 + ridgePhase) * 5));
+  const vessel = smooth(
+    boundary(width, 60, (x) => vesselY + Math.sin(x / 90 + ridgePhase) * 5),
+  );
 
   // Fat: pale cells packed edge to edge.
   const cells: [number, number, number][] = [];
   const cellSize = 42;
-  for (let row = 0, y = bands.fat - 10; y < bands.muscle + 40; row++, y += cellSize * 0.88) {
-    for (let x = row % 2 ? -cellSize / 2 : 0; x < width + cellSize; x += cellSize) {
-      cells.push([x + (rand() - 0.5) * 6, y + (rand() - 0.5) * 6, cellSize * (0.44 + rand() * 0.05)]);
+  for (
+    let row = 0, y = bands.fat - 10;
+    y < bands.muscle + 40;
+    row++, y += cellSize * 0.88
+  ) {
+    for (
+      let x = row % 2 ? -cellSize / 2 : 0;
+      x < width + cellSize;
+      x += cellSize
+    ) {
+      cells.push([
+        x + (rand() - 0.5) * 6,
+        y + (rand() - 0.5) * 6,
+        cellSize * (0.44 + rand() * 0.05),
+      ]);
     }
   }
 
@@ -192,7 +222,9 @@ export function SkinIllustration({
   const fibers: string[] = [];
   for (let y = bands.muscle + 14; y < height + 10; y += 11) {
     const phase = rand() * 10;
-    fibers.push(smooth(boundary(width, 80, (x) => y + Math.sin(x / 160 + phase) * 4)));
+    fibers.push(
+      smooth(boundary(width, 80, (x) => y + Math.sin(x / 160 + phase) * 4)),
+    );
   }
 
   const layer = (name: Layer | "surface", depth: number) => ({
@@ -220,7 +252,12 @@ export function SkinIllustration({
 
       <g {...layer("muscle", 0)}>
         <path d={shapes.muscle} fill={colors.muscle} />
-        <g clipPath={clip("muscle")} fill="none" stroke={colors.fiber} strokeWidth={1.6}>
+        <g
+          clipPath={clip("muscle")}
+          fill="none"
+          stroke={colors.fiber}
+          strokeWidth={1.6}
+        >
           {fibers.map((d, i) => (
             <path key={i} d={d} />
           ))}
@@ -268,7 +305,13 @@ export function SkinIllustration({
       <g {...layer("surface", 4)}>
         <path d={shapes.surface} fill={colors.surface} />
         <path
-          d={smooth(boundary(width, 50, (x) => yAt(lines.surface, x) + 7 + surfaceWave(x * 2)))}
+          d={smooth(
+            boundary(
+              width,
+              50,
+              (x) => yAt(lines.surface, x) + 7 + surfaceWave(x * 2),
+            ),
+          )}
           fill="none"
           stroke={colors.surfaceStreak}
           strokeWidth={2}

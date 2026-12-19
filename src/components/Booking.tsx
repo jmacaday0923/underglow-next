@@ -12,7 +12,7 @@ export function Booking() {
   const [time, setTime] = useState("10:15 AM");
   const [booked, setBooked] = useState(false);
   const confirmation = useRef<HTMLHeadingElement>(null);
-  const firstDay = useRef<HTMLInputElement>(null);
+  const form = useRef<HTMLFormElement>(null);
   const moved = useRef(false);
 
   const dayName = booking.days.find((d) => d.id === day)?.long ?? "";
@@ -21,7 +21,10 @@ export function Booking() {
   useEffect(() => {
     if (!moved.current) return;
     if (booked) confirmation.current?.focus();
-    else firstDay.current?.focus();
+    else
+      form.current
+        ?.querySelector<HTMLInputElement>("input[name=day]:checked")
+        ?.focus();
   }, [booked]);
 
   function toggle(next: boolean) {
@@ -36,7 +39,9 @@ export function Booking() {
           <h2 id="book-title" className="max-w-[520px] text-section">
             {booking.title}
           </h2>
-          <p className="mt-6 max-w-[500px] text-large text-soft">{booking.text}</p>
+          <p className="mt-6 max-w-[500px] text-large text-soft">
+            {booking.text}
+          </p>
         </div>
 
         <div className="rounded-card border border-hairline bg-white p-6 lg:p-9">
@@ -54,7 +59,9 @@ export function Booking() {
                 You&apos;re booked in
               </h3>
               <p className="mt-2 font-serif text-row text-epidermis">{slot}</p>
-              <p className="mt-4 max-w-[400px] text-soft">{booking.confirmation}</p>
+              <p className="mt-4 max-w-[400px] text-soft">
+                {booking.confirmation}
+              </p>
               <button
                 type="button"
                 onClick={() => toggle(false)}
@@ -65,18 +72,20 @@ export function Booking() {
             </div>
           ) : (
             <form
+              ref={form}
               onSubmit={(event) => {
                 event.preventDefault();
                 toggle(true);
               }}
             >
               <fieldset>
-                <legend className="text-[15px] font-semibold">{booking.month}</legend>
+                <legend className="text-[15px] font-semibold">
+                  {booking.month}
+                </legend>
                 <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
-                  {booking.days.map((d, index) => (
+                  {booking.days.map((d) => (
                     <label key={d.id} className={`${option} border-hairline`}>
                       <input
-                        ref={index === 0 ? firstDay : undefined}
                         type="radio"
                         name="day"
                         value={d.id}
@@ -94,7 +103,9 @@ export function Booking() {
               </fieldset>
 
               <fieldset className="mt-6">
-                <legend className="text-[15px] font-semibold">Open times</legend>
+                <legend className="text-[15px] font-semibold">
+                  Open times
+                </legend>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {booking.times.map((t) => (
                     <label key={t} className={`${option} border-hairline`}>
@@ -112,7 +123,10 @@ export function Booking() {
                 </div>
               </fieldset>
 
-              <button type="submit" className={buttonClass("primary", "mt-6 w-full")}>
+              <button
+                type="submit"
+                className={buttonClass("primary", "mt-6 w-full")}
+              >
                 Book {slot}
               </button>
               <p className="mt-3 text-center text-[14px] text-soft">
