@@ -164,3 +164,28 @@
     --descend: 1.4s;
   }
 }
+
+/* Finder: the chosen layer stays in full color, the rest fade back. */
+.finder-skin .skin-layer {
+  transition: opacity 0.7s var(--ease-depth);
+}
+
+.finder-skin[data-active="epidermis"] .skin-layer:not([data-layer="epidermis"], [data-layer="surface"]),
+.finder-skin[data-active="dermis"] .skin-layer:not([data-layer="dermis"]),
+.finder-skin[data-active="fat"] .skin-layer:not([data-layer="fat"]),
+.finder-skin[data-active="muscle"] .skin-layer:not([data-layer="muscle"]) {
+  opacity: 0.28;
+}
+
+.finder-move {
+  transition-duration: 0.7s;
+  transition-timing-function: var(--ease-depth);
+  transition-property: height, top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finder-skin .skin-layer,
+  .finder-move {
+    transition: none;
+  }
+}
