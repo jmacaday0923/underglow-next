@@ -1,0 +1,51 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # Sent by the WordPress site when a treatment changes.
+  repository_dispatch:
+    types: [content-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      WP_API_URL: ${{ vars.WP_API_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Publish out/ to the deploy branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin deploy; then
+            git worktree add ../site FETCH_HEAD
+            git -C ../site rm -rq .
+          else
+            git worktree add --orphan -b deploy ../site
+          fi
+          cp -a out/. ../site/
+          cd ../site
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Build from ${GITHUB_SHA::7}"
+          git push origin HEAD:deploy
